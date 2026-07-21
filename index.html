@@ -96,7 +96,8 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 9
 /* ===== HERO ===== */
 .hero{padding:38px 0 34px;position:relative}
 .hero-in{display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center}
-.hero h1{font-size:clamp(2.9rem,8.4vw,6.6rem);margin-bottom:16px;letter-spacing:-.045em}
+.hero-copy{container-type:inline-size}
+.hero h1{font-size:clamp(1.6rem,9.5cqw,4.6rem);margin-bottom:16px;letter-spacing:-.045em}
 .hero h1 .out{color:var(--ink-2)}
 .hero h1 .hl{background:var(--pop);color:var(--pop-ink);padding:0 .12em;display:inline-block;transform:rotate(-1.5deg);border-radius:4px}
 .hero p{color:var(--ink-2);font-size:1rem;max-width:27rem;margin-bottom:20px;font-weight:500}
@@ -528,14 +529,8 @@ footer{background:var(--bg-2);border-top:2px solid var(--ink);padding:38px 0 20p
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 /* ===== MOBILE FIT ===== */
 html{overflow-x:hidden}
-body{overflow-x:clip;overflow-wrap:anywhere}
+body{overflow-x:clip}
 *,*::before,*::after{min-width:0}
-
-/* hero type was wider than a 320px screen at its minimum size */
-.hero h1{font-size:clamp(1.9rem,10.5vw,6.6rem);letter-spacing:-.04em}
-.hero h1 .hl{padding:0 .08em}
-.band b{font-size:clamp(1.1rem,6vw,3.2rem)}
-.sec-h h2{font-size:clamp(1.35rem,6.5vw,3rem)}
 
 /* size-guide table scrolls instead of stretching the modal */
 .acc-i table{display:block;overflow-x:auto;white-space:nowrap}
@@ -543,6 +538,10 @@ body{overflow-x:clip;overflow-wrap:anywhere}
 .wprev{overflow-wrap:anywhere}
 
 @media(max-width:640px){
+  body{overflow-wrap:anywhere}
+  .hero h1 .hl{padding:0 .08em}
+  .band b{font-size:clamp(1.1rem,6vw,3.2rem)}
+  .sec-h h2{font-size:clamp(1.35rem,6.5vw,3rem)}
   .shell{padding:0 14px}
   section{padding:26px 0}
   .hero{padding:22px 0 24px}
@@ -611,7 +610,7 @@ body{overflow-x:clip;overflow-wrap:anywhere}
 <main id="top">
 <section class="hero">
   <div class="shell hero-in">
-    <div>
+    <div class="hero-copy">
       <span class="stik">★ Drop 01 — Live now</span>
       <h1>Fits built<br><span class="hl">different.</span><br><span class="out">Not basic.</span></h1>
       <p>Earthy tones, heavyweight cotton, oversized cuts. Made for everyday — priced so you can actually buy two.</p>
